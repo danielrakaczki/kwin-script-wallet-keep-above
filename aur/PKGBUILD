@@ -1,0 +1,37 @@
+# Maintainer: Daniel Rakaczki <daniel.rakaczki@gmail.com>
+#
+# AUR/CachyOS package for the Wallet Keep Above KWin script.
+# After pushing the GitHub repo and tagging v<version>, regenerate the
+# checksum with: updpkgsums   (then remove this TODO line and the SKIP entry)
+pkgname=kwin-script-wallet-keep-above
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="KWin script that keeps KDE Wallet and GNOME Keyring unlock dialogs above all windows and focused"
+arch=("any")
+url="https://github.com/danielrakaczki/kwin-script-wallet-keep-above"
+license=("MIT")
+depends=("kwin")
+makedepends=("git")
+source=("$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=("SKIP") # TODO: updpkgsums after tagging
+
+# Install directory name = the script's KPlugin Id (metadata.json), so the
+# KWin Scripts KCM picks it up system-wide.
+_script_id="com.github.danielrakaczki.walletKeepAbove"
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+
+    install -dm755 "$pkgdir/usr/share/kwin/scripts/$_script_id"
+    cp -r kwin-script/. "$pkgdir/usr/share/kwin/scripts/$_script_id/"
+
+    install -Dm644 LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
+
+# NOTE: the package only installs the script; enabling it is a user decision.
+# Users enable it under System Settings -> Window Management -> KWin Scripts,
+# or with:
+#   kwriteconfig6 --file kwinrc --group Plugins \
+#       --key com.github.danielrakaczki.walletKeepAboveEnabled true
+#   qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure

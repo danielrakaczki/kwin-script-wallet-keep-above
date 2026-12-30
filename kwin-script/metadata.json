@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Daniel Rakaczki"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Keep KDE Wallet and GNOME Keyring unlock dialogs above all windows and focused, so they are never buried at login",
+        "EnabledByDefault": true,
+        "Icon": "kwalletmanager",
+        "Id": "com.github.danielrakaczki.walletKeepAbove",
+        "License": "MIT",
+        "Name": "Wallet Keep Above",
+        "Version": "1.0.0",
+        "Website": "https://github.com/danielrakaczki/kwin-script-wallet-keep-above"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
